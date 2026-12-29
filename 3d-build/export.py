@@ -4,7 +4,7 @@ Path('glb').mkdir(exist_ok=True)
 with sync_playwright() as p:
  b,t=start(p);t.set_content('<html/>');t.add_script_tag(content=src());t.add_script_tag(content=Path('exporter.js').read_text())
  for i,(_,id,v,n) in enumerate(items):
-  t.evaluate("""async i=>{const obj=[ark,altar,laver,bread,veil,oil,grate,metals,throne][i]();obj.updateMatrixWorld(true)
+  t.evaluate("""async i=>{const obj=modelFns[i]();obj.updateMatrixWorld(true)
   const raw=await new GLTFExporter().parseAsync(obj,{binary:true});window.out=new Uint8Array(raw);return out.length}""",i)
   content=bytearray()
   for j in range(0,t.evaluate('out.length'),512*1024):

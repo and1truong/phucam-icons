@@ -14,7 +14,7 @@ def start(p):
  b=p.chromium.launch(executable_path='/home/ubuntu/.local/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  t=b.new_page();t.on('pageerror',lambda e:print('Error',e));t.on('console',lambda m:print(m.text[:400]) if m.type=='error' else None)
  return b,t
-files=['three.min.js','studio.js','holy.js','objects.js','court.js']
+files=['three.min.js','studio.js','holy.js','objects.js','court.js','remaining.js']
 def src():return '\n;\n'.join(Path(f).read_text() for f in files)
 def render(size):
  Path('png').mkdir(exist_ok=True)

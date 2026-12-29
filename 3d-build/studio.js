@@ -38,7 +38,7 @@ function studio(){
 function model(i){
  if(!renderer)studio()
  if(pivot){scene.remove(pivot);pivot.traverse(o=>{if(o.isMesh)o.geometry.dispose()})}
- idx=i;let obj=[ark,altar,laver,bread,veil,oil,grate,metals,throne][i]()
+ idx=i;let obj=modelFns[i]()
  pivot=new T.Group();scene.add(pivot);pivot.add(obj)
  obj.traverse(o=>{if(o.isMesh){o.castShadow=!o.material.transparent;o.receiveShadow=true}})
  const bounds=new T.Box3().setFromObject(obj,true);obj.position.sub(bounds.getCenter(vec()))
@@ -48,7 +48,7 @@ function model(i){
 function resetView(){
  renderer.shadowMap.needsUpdate=true
  pivot.position.set(0,0,0)
- yaw=[.46,.6,.51,.48,.31,.45,.57,.46,.39][idx];pitch=[.34,.39,.45,.39,.21,.32,.88,.42,.29][idx];zoom=1;frame=4
+ [yaw,pitch]=viewAngles[idx]||[.48,.36];zoom=1;frame=4
  orient()
  let loX=1e3,loY=1e3,hiX=-1e3,hiY=-1e3
  pivot.updateMatrixWorld(true);cam.updateMatrixWorld(true)
