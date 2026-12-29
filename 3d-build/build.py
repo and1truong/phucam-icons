@@ -11,7 +11,7 @@ if Path('../t.txt').exists():
  Path('items.json').write_text(json.dumps(items,ensure_ascii=False,indent=2))
 items=json.loads(Path('items.json').read_text())
 def start(p):
- b=p.chromium.launch(executable_path='/home/ubuntu/.local/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+ b=p.chromium.launch(executable_path=os.environ.get('CHROME_PATH','/home/ubuntu/.local/bin/google-chrome'),args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  t=b.new_page();t.on('pageerror',lambda e:print('Error',e));t.on('console',lambda m:print(m.text[:400]) if m.type=='error' else None)
  return b,t
 files=['three.min.js','studio.js','holy.js','objects.js','court.js','remaining.js']

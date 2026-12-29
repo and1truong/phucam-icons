@@ -48,7 +48,7 @@ function model(i){
 function resetView(){
  renderer.shadowMap.needsUpdate=true
  pivot.position.set(0,0,0)
- [yaw,pitch]=viewAngles[idx]||[.48,.36];zoom=1;frame=4
+ const view=viewAngles[idx]||[.48,.36];yaw=view[0];pitch=view[1];zoom=1;frame=4
  orient()
  let loX=1e3,loY=1e3,hiX=-1e3,hiY=-1e3
  pivot.updateMatrixWorld(true);cam.updateMatrixWorld(true)
