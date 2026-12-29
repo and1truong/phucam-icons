@@ -373,7 +373,6 @@ function twoGoats(){
  // The two lots: small contrasting stones held between them.
  box(g,wood,0,.36,.52,.28,.72,.28,.025)
  ball(g,whiteMat,0,.78,.5,.11,.07,.1);ball(g,softBlack,0,.91,.5,.11,.07,.1)
- beamX(g,gold,0,2.12,.02,.025,1.5)
  return g
 }
 function incenseCloud(){
