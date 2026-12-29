@@ -1,0 +1,37 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hạt Cải · Đền Thánh trên trời</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1e6;color:#163d36;font:15px/1.5 system-ui,sans-serif}header{background:#103c34;color:#fff9e6}section,main{max-width:1220px;margin:auto;padding:36px 5%}header section{display:flex;justify-content:space-between;align-items:center;gap:24px}h1,h2{font:normal clamp(32px,5vw,58px)/1.2 Georgia,serif;margin:8px 0}h2{font-size:30px}strong{font-size:12px;letter-spacing:2px;color:#ebc381}p{margin:6px 0}header p{color:#dbe6d9}#symbol{width:82px;fill:none;stroke:#ebc381;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.15}
+button,a{background:#fffdf7;border:1px solid #d7d8cc;color:inherit;cursor:pointer;text-decoration:none;border-radius:10px;padding:10px 14px;font:inherit}button:hover,a:hover{border-color:#a27935;background:#fff7dd}button:focus-visible,a:focus-visible{outline:3px solid #ce9545}#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{padding:16px 10px 22px;position:relative;border-radius:18px;display:flex;flex-direction:column;align-items:center}.card b{font-size:17px}.card img{width:90%;max-width:300px;filter:drop-shadow(0 9px 7px #6b3b1520);transition:transform .25s;margin-bottom:14px}.card:hover img{transform:scale(1.045)}.card i{position:absolute;right:14px;top:12px;color:#906d35;font:13px system-ui}small{display:block;color:#84622f;margin-top:5px}dialog{background:#fffdf8;padding:18px 22px 24px;width:min(680px,96vw);border:0;border-radius:18px;color:inherit;text-align:center}dialog::backdrop{background:#082921c9}.row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}#top{justify-content:space-between;font-size:13px}#stage{width:min(100%,52vh);aspect-ratio:1;margin:auto;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}canvas,#stage img{width:100%;height:100%;display:block}#dl{background:#163e34;color:white}#help,footer{font-size:14px;color:#606f5e;margin:18px 0}#code{font:12px monospace;overflow-wrap:anywhere}input{accent-color:#163e34;max-width:32%}body:has(dialog[open]){overflow:hidden}@media(max-width:740px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card b{font-size:14px}.card i{font-size:11px;top:6px;right:7px}#symbol{display:none}main{padding:15px 3%}dialog{padding:10px}h2{font-size:23px}.row button,.row a{font-size:13px;padding:8px}.card img{margin-top:12px}small{font-size:11px}}
+</style>
+<header><section><div><strong>HẠT CẢI　/　03　 ·　 THREE.JS</strong><h1>Đền Thánh trên trời</h1><p>Chọn một hình để xoay, phóng to và tải ảnh theo góc nhìn của bạn.</p></div><svg id="symbol" viewBox="0 0 24 24"><path d="M2 16h20M5 16V5l5 7-5-2m14 6V5l-5 7 5-2M12 3v4m-2-2h4M4 19h16M6 19v2m12-2v2"/></svg></section></header>
+<main><div id="grid"></div><footer>Chín minh họa từ bộ Hạt Cải 03. Các hình sử dụng vật dụng của Đền Tạm để minh họa chủ đề Đền Thánh. Kiểu dáng, màu sắc và hoa văn là lựa chọn mỹ thuật.</footer></main>
+<dialog><div class="row" id="top"><span id="code"></span><button id="closeModal">Đóng ×</button></div><div id="stage" tabindex="0" aria-label="Dùng các phím mũi tên hoặc kéo để xoay"></div><h2 id="name"></h2><small id="ref"></small><p id="help"></p><div class="row"><button id="prev" title="Hình trước">←</button><button id="reset">Góc gốc</button><input type="range" min="55" max="180" value="100" aria-label="Thu phóng" id="zoom"><button id="next" title="Hình sau">→</button><a id="dl" href="#">Tải PNG</a></div></dialog>
+<script>/*ENGINE*/</script>
+<script>
+const cards=/*ITEMS*/,images=/*IMAGES*/,$=q=>document.querySelector(q)
+let selected=0,drag=null,ready=false,request=0
+function paint(){if(!ready||request)return;request=requestAnimationFrame(()=>{request=0;render(560)})}
+function show(i){
+ selected=(i+9)%9;const [g,id,v,n]=cards[selected]
+ $('#name').textContent=v;$('#ref').textContent=n;$('#code').textContent=id;$('#dl').download=id+'.png';$('#dl').href=images[selected]
+ if(!$('dialog').open)$('dialog').showModal()
+ $('#zoom').value=100;drag=null
+ try{
+ model(selected);render(660);$('#stage').replaceChildren(renderer.domElement);ready=true
+ $('#help').textContent='Kéo để xoay · Dùng thanh trượt để thu phóng'
+ }catch(err){console.error(err);ready=false;const a=new Image();a.src=images[selected];$('#stage').replaceChildren(a);$('#help').textContent='Đang xem ảnh tĩnh. Hãy mở tệp trong trình duyệt có WebGL để xoay.'}
+ $('#zoom').disabled=$('#reset').disabled=!ready
+}
+cards.forEach(([g,id,v,n],i)=>{let b=document.createElement('button');b.className='card';b.innerHTML='<i>0'+(i+1)+' ↗</i><img alt="" src="'+images[i]+'"><b>'+v+'</b><small>'+n+'</small>';b.onclick=()=>show(i);$('#grid').append(b)})
+$('#closeModal').onclick=()=>$('dialog').close()
+$('#next').onclick=()=>show(selected+1);$('#prev').onclick=()=>show(selected-1)
+$('#reset').onclick=()=>{resetView();$('#zoom').value=100;paint()}
+$('#zoom').oninput=e=>{zoom=e.target.value/100;paint()}
+const stage=$('#stage')
+stage.onpointerdown=e=>{if(ready){drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)}}
+function rotate(x,y){yaw-=x;pitch=Math.min(1.51,Math.max(-1.51,pitch+y));paint()}
+stage.onpointermove=e=>{if(!drag)return;rotate((e.clientX-drag[0])*.012,(e.clientY-drag[1])*.012);drag=[e.clientX,e.clientY]}
+stage.onlostpointercapture=()=>drag=null
+stage.onkeydown=e=>{if(ready&&e.key.startsWith('Arrow')){e.preventDefault();rotate(({ArrowLeft:-.2,ArrowRight:.2})[e.key]||0,({ArrowUp:.2,ArrowDown:-.2})[e.key]||0)}}
+$('#dl').onclick=()=>{if(ready){render(1024);$('#dl').href=renderer.domElement.toDataURL();paint()}}
+</script></html>
