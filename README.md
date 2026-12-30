@@ -16,6 +16,7 @@ Trọng tâm là Khải Huyền 14:6–12. Ba hình riêng dùng quyển sách, 
 
 - Den-Thanh-3D: chín hình về Đền Thánh trên trời.
 - Cot-Loi-3D: mười một biểu tượng cốt lõi gồm thập tự giá (faith-life-given), Kinh Thánh (faith-inspired-word), mười điều răn (faith-ten-commands), ba thiên sứ (sda-three-angels), Chúa tái lâm (faith-glorious-return), ngày Sa-bát (faith-sabbath-seventh), ngôi mộ trống (faith-risen-lord), báp-têm (faith-immersion), Tiệc Thánh (faith-supper-emblems), pho tượng Đa-ni-ên 2 (prop-colossus) và đất mới (faith-earth-restored).
+- Da-Ni-En-3D: sáu hình theo mạch sách Đa-ni-ên gồm bốn người trong lò lửa (prop-four-in-fire), chữ viết trên tường (prop-writing-wall), hang sư tử (prop-lions-silenced), ngôi rực lửa (prop-throne-wheels), chiên đực hai sừng (prop-uneven-horns) và sách đóng ấn (prop-sealed-book).
 
 Mở tệp HTML trong từng thư mục để xoay và tải PNG. Gói ZIP trong downloads có thêm PNG 1024 × 1024 px, mô hình GLB và mã nguồn dựng hình.
 
