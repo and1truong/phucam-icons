@@ -12,6 +12,13 @@ Chọn màu trước khi bấm một hình để tải SVG hoặc PNG. Cỡ xem 
 
 Trọng tâm là Khải Huyền 14:6–12. Ba hình riêng dùng quyển sách, thành đổ và dấu cảnh báo để phân biệt ba lời rao báo. Đó là quy ước minh họa. Tuyển tập có thêm ngữ cảnh từ Khải Huyền 14:13 và 18:4,21. Hình chén vỡ diễn tả sự sụp đổ. Không gán dấu con thú cho cá nhân hay cộng đồng hiện nay.
 
+## Bộ sưu tập 3D
+
+- Den-Thanh-3D: chín hình về Đền Thánh trên trời.
+- Cot-Loi-3D: bốn biểu tượng cốt lõi gồm thập tự giá (faith-life-given), Kinh Thánh (faith-inspired-word), mười điều răn (faith-ten-commands) và ba thiên sứ (sda-three-angels).
+
+Mở tệp HTML trong từng thư mục để xoay và tải PNG. Gói ZIP trong downloads có thêm PNG 1024 × 1024 px, mô hình GLB và mã nguồn dựng hình.
+
 ## Nguồn và giới hạn
 
 - Đối chiếu thứ tự [28 niềm tin căn bản](https://www.adventist.org/beliefs/) của Giáo hội Cơ Đốc Phục Lâm. Mỗi mục có hai hình, tên tiếng Việt được rút gọn cho thư viện.
