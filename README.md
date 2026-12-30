@@ -15,7 +15,7 @@ Trọng tâm là Khải Huyền 14:6–12. Ba hình riêng dùng quyển sách, 
 ## Bộ sưu tập 3D
 
 - Den-Thanh-3D: chín hình về Đền Thánh trên trời.
-- Cot-Loi-3D: bốn biểu tượng cốt lõi gồm thập tự giá (faith-life-given), Kinh Thánh (faith-inspired-word), mười điều răn (faith-ten-commands) và ba thiên sứ (sda-three-angels).
+- Cot-Loi-3D: mười một biểu tượng cốt lõi gồm thập tự giá (faith-life-given), Kinh Thánh (faith-inspired-word), mười điều răn (faith-ten-commands), ba thiên sứ (sda-three-angels), Chúa tái lâm (faith-glorious-return), ngày Sa-bát (faith-sabbath-seventh), ngôi mộ trống (faith-risen-lord), báp-têm (faith-immersion), Tiệc Thánh (faith-supper-emblems), pho tượng Đa-ni-ên 2 (prop-colossus) và đất mới (faith-earth-restored).
 
 Mở tệp HTML trong từng thư mục để xoay và tải PNG. Gói ZIP trong downloads có thêm PNG 1024 × 1024 px, mô hình GLB và mã nguồn dựng hình.
 
